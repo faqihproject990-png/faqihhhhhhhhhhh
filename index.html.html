@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aqihh — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #D6E8F7;
+    --bg-soft: #E8F3FB;
+    --bg-pale: #F0F7FC;
+    --accent: #2A6EA6;
+    --accent-light: #5B9FD4;
+    --accent-deep: #1A4E7A;
+    --rose: #7B3F6E;
+    --rose-light: #C07AB0;
+    --text-dark: #1B3A52;
+    --text-mid: #3A6080;
+    --text-muted: #7AAAC8;
+    --white: #FFFFFF;
+    --polaroid-shadow: 0 8px 32px rgba(26,78,122,0.13), 0 2px 8px rgba(26,78,122,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 1px; }
+  ::-webkit-scrollbar-track { background: var(--bg-soft); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 3px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 680px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 100px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 999;
+    box-shadow: 0 4px 24px rgba(42,110,166,0.12);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    overflow: hidden;
+    border: 2px solid var(--bg-soft);
+  }
+
+  .nav-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(42,110,166,0.2);
+    background: rgba(253, 253, 253, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.25s;
+    color: var(--accent);
+  }
+
+  .nav-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: scale(1.08);
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px;
+  }
+
+  /* Background decorative text */
+  .bg-title {
+    position: absolute;
+    top: 100px;
+    left: -10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(80px, 20vw, 160px);
+    color: rgba(255, 3, 200, 0.08);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* Vertical text */
+  .vertical-text {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Decorative label top right */
+  .hero-label {
+    position: absolute;
+    top: 115px;
+    right: 24px;
+    text-align: right;
+  }
+
+  .hero-label-sub {
+    font-family: 'DM serif display', serif;
+    font-style: italic;
+    font-size: 25px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-label-main {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(28px, 8vw, 52px);
+    color: var(--accent-light);
+    line-height: 1;
+    opacity: 0.7;
+  }
+
+  /* Hero photo */
+  .hero-photo-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 65%;
+    max-width: 340px;
+    height: 70%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 40px 0 0 0;
+    filter: drop-shadow(-6px 0 30px rgba(42,110,166,0.18));
+  }
+
+  /* Hero photo placeholder */
+  .hero-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #B3D4F0 0%, #7AAAC8 40%, #4A86B8 100%);
+    border-radius: 40px 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    opacity: 0.7;
+  }
+
+  /* Hero text block */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    padding-top: 60px;
+  }
+
+  .full-stack-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--rose);
+    line-height: 1.1;
+    margin-bottom: 6px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  /* Decorative drink */
+  .drink-decoration {
+    font-size: 80px;
+    position: absolute;
+    left: 10px;
+    bottom: 140px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(42,110,166,0.2));
+    z-index: 3;
+  }
+
+  /* Search bar at bottom */
+  .hero-searchbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 20px 20px;
+    z-index: 998;
+    background: linear-gradient(to top, var(--bg) 60%, transparent);
+  }
+
+  .search-inner {
+    background: white;
+    border-radius: 50px;
+    padding: 12px 12px 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 24px rgba(42,110,166,0.15);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .search-icon { font-size: 16px; color: var(--text-muted); }
+
+  .search-text {
+    flex: 1;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--text-mid);
+    border: none;
+    outline: none;
+    background: transparent;
+  }
+
+  .search-highlight { color: var(--rose); font-weight: 700; font-style: italic; }
+
+  .search-btn {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 22px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.5px;
+  }
+
+  .search-btn:hover {
+    background: var(--accent-deep);
+    transform: scale(1.04);
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-bg-title {
+    position: absolute;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(70px, 22vw, 150px);
+    color: rgba(42,110,166,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    top: 20px;
+    left: -5px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: var(--bg-soft);
+    min-height: 100vh;
+  }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 40px 0 30px;
+    position: relative;
+  }
+
+  .polaroid {
+    background: white;
+    padding: 10px 10px 26px;
+    box-shadow: var(--polaroid-shadow);
+    position: relative;
+  }
+
+  .polaroid:first-child {
+    transform: rotate(-4deg) translateX(8px);
+    z-index: 2;
+    margin-top: 20px;
+  }
+
+  .polaroid:last-child {
+    transform: rotate(3deg) translateX(-8px);
+    z-index: 1;
+    margin-top: -20px;
+  }
+
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.04) translateY(-4px) !important;
+    z-index: 5;
+    box-shadow: 0 16px 48px rgba(42,110,166,0.22);
+    transition: all 0.3s ease;
+  }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Polaroid photo placeholder */
+  .polaroid-placeholder {
+    width: 100%;
+    aspect-ratio: 4/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+
+  .polaroid {
+    width: 100%;        /* Mengikuti lebar penuh bingkai */
+    height: 100%;       /* Mengikuti tinggi penuh bingkai */
+    object-fit: cover;  /* Memotong foto secara proporsional agar pas di dalam bingkai */
+    border-radius: 8px; /* Opsional: Jika sudut bingkai Anda melengkung */
+}
+
+  .p1-bg { background: linear-gradient(135deg, #B3D4F0, #7AAAC8); }
+  .p2-bg { background: linear-gradient(135deg, #c8e8d4, #8ABCB0); }
+  .p3-bg { background: linear-gradient(13deg,    #c8e8d4, #D6E8F7) ; }
+  .p4-bg { background: linear-gradient(13deg,    #c8e8d4, #D6E8F7) ; }
+
+  /* Sparkle decorations */
+  .sparkle {
+    position: absolute;
+    font-size: 18px;
+    color: var(--rose);
+    animation: sparkleAnim 2s ease-in-out infinite;
+  }
+
+  .sp1 { top: 10px; left: 15px; animation-delay: 0s; }
+  .sp2 { top: 30px; right: 20px; animation-delay: 0.6s; }
+  .sp3 { bottom: 20px; right: 15px; animation-delay: 1.2s; }
+  .sp4 { bottom: 40px; left: 30px; animation-delay: 0.3s; }
+
+  @keyframes sparkleAnim {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(20deg); opacity: 0.6; }
+  }
+
+  .about-me-pill {
+    display: inline-block;
+    border: 1.5px solid rgba(123,63,110,0.4);
+    color: var(--rose);
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 40px;
+    margin: 8px 0 16px;
+    float: right;
+    clear: both;
+  }
+
+  .about-name {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 40px;
+    color: var(--rose);
+    line-height: 1.1;
+    margin: 16px 0 18px;
+    clear: both;
+  }
+
+  .about-body {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    margin-bottom: 30px;
+  }
+
+  .about-body .highlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== SKILLS SECTION ===== */
+  #skills {
+    background: var(--bg-pale);
+  }
+
+  .skills-section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .skills-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .chip {
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    cursor: default;
+    border: 1.5px solid transparent;
+  }
+
+  .chip:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(42,110,166,0.18);
+  }
+
+  .chip-blue {
+    background: rgba(91,159,212,0.15);
+    color: var(--accent);
+    border-color: rgba(91,159,212,0.35);
+  }
+
+  .chip-rose {
+    background: rgba(192,122,176,0.12);
+    color: var(--rose);
+    border-color: rgba(192,122,176,0.3);
+  }
+
+  .chip-teal {
+    background: rgba(80,170,150,0.12);
+    color: #2E7D6A;
+    border-color: rgba(80,170,150,0.3);
+  }
+
+  .chip-dark {
+    background: rgba(26,78,122,0.1);
+    color: var(--accent-deep);
+    border-color: rgba(26,78,122,0.25);
+  }
+
+  /* Skill bars */
+  .skill-bar-row {
+    margin-bottom: 20px;
+  }
+
+  .skill-bar-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .skill-pct { color: var(--accent); font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+
+  .skill-track {
+    height: 6px;
+    background: rgba(42,110,166,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .sf-blue { background: linear-gradient(90deg, var(--accent-light), var(--accent-deep)); }
+  .sf-rose { background: linear-gradient(90deg, var(--rose-light), var(--rose)); }
+
+  /* ===== PROJECTS SECTION ===== */
+  #projects {
+    background: var(--bg);
+  }
+
+  .projects-header {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .projects-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .project-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(42,110,166,0.09);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(42,110,166,0.18);
+  }
+
+  .project-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.08));
+  }
+
+  .project-body { padding: 18px 20px 20px; }
+
+  .project-tag {
+    display: inline-block;
+    background: rgba(91,159,212,0.15);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-pill {
+    background: var(--bg-soft);
+    color: var(--accent-deep);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(42,110,166,0.15);
+  }
+
+  /* ===== CONTACT SECTION ===== */
+  #contact {
+    background: var(--bg-soft);
+    padding-bottom: 120px;
+  }
+
+  .contact-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .contact-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(42,110,166,0.1);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  /* Mengatur baris agar ikon dan teks sejajar horizontal */
+.contact-row {
+    display: flex;
+    align-items: center;  /* Membuat teks dan logo sejajar vertikal di tengah */
+    gap: 12px;            /* Memberikan jarak antara kotak logo dan teks */
+    margin-bottom: 12px;  /* Memberikan jarak antar baris ke bawah */
+}
+
+/* Mengatur kotak luar logo */
+.contact-icon-box {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mengatur ukuran gambar logo */
+.logo-medsos {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Mengatur style tulisan link agar rapi */
+.contact-link {
+    text-decoration: none;
+    color: #333;          /* Sesuaikan dengan warna teks yang Anda inginkan */
+    font-size: 14px;
+}
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(42,110,166,0.08);
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .contact-link:hover { text-decoration: underline; }
+
+  .hire-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--rose), #9B4E8A);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding:8px 16px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.3s;
+    box-shadow: 0 6px 24px rgba(123,63,110,0.3);
+    height: fit-content;
+    max-height: 40px;
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .hire-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(123,63,110,0.4);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--accent-deep);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--accent-light); }
+
+  /* ===== FLOATING SCROLL BTN ===== */
+  .scroll-up {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    background: var(--rose);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(123,63,110,0.35);
+    z-index: 997;
+    transition: all 0.25s;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scroll-up.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .scroll-up:hover {
+    transform: scale(1.1) translateY(-3px);
+    background: var(--accent-deep);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent-deep);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: all 0.35s ease;
+    z-index: 9999;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .playlist-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Jarak antar tombol */
+    margin: 20px auto;
+  }
+
+  .music-btn {
+    background-color: #1DB954; 
+    color: white;
+    border: none;
+    padding: 20px 40px;        
+    font-size: 22px;           
+    font-weight: bold;
+    border-radius: 50px;       
+    cursor: pointer;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2); 
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;       
+    gap: 15px;
+  }
+
+  /* Gaya untuk tombol Next & Prev */
+  .nav-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-btn:hover {
+    background-color: #555;
+    transform: scale(1.1);
+  }
+
+  .btn-logo {
+    width: 28px;               
+    height: 28px;              
+    object-fit: contain;       
+  }
+
+  /* ===== DARK MODE TOGGLE ===== */
+  body.dark {
+    --bg: #0D1F2D;
+    --bg-soft: #122435;
+    --bg-pale: #162B3A;
+    --text-dark: #D6E8F7;
+    --text-mid: #7AAAC8;
+    --text-muted: #4A7A9E;
+  }
+
+  body.dark nav {
+    background: rgba(18,36,53,0.88);
+  }
+
+  body.dark .polaroid,
+  body.dark .project-card,
+  body.dark .contact-card {
+    background: #1A3347;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  body.dark .search-inner {
+    background: #1A3347;
+  }
+
+  body.dark .search-text { color: var(--text-mid); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-avatar">💥</div>
+    <span class="nav-name">qihhh</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-btn" id="darkToggle" title="Dark Mode">🫦</div>
+    <div class="nav-btn" onclick="toggleMenu(this)" title="Menu">☰</div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="bg-title">Portofolio</div>
+  <div class="vertical-text">Pelajar Baik</div>
+
+  <div class="hero-label fade-up d2">
+    <div class="hero-label-sub">Faqih</div>
+    <div class="hero-label-main">Saftahadi</div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content fade-up d1" style="padding-bottom: 200px;">
+  </div>
+
+<!-- Fixed search bar -->
+<div class="hero-searchbar">
+  <div class="search-inner">
+    <input class="search-text" type="text" placeholder="semua jus enak,kecuali just friend" readonly>
+    <button class="search-btn" onclick="scrollTo('#about')">damnn.</button>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="section-bg-title">About Mee</div>
+
+  <!-- Polaroid photos -->
+  <div class="polaroid-grid" style="position:relative;">
+    <div class="sparkle sp1">✦</div>
+    <div class="sparkle sp2">✦</div>
+    <div class="sparkle sp3">✦</div>
+    <div class="sparkle sp4">✦</div>
+
+    <div class="polaroid">
+      <img src="c:\Users\rudih\Downloads\portopolio2\foto1.jpg.jpeg" alt="1" class="polaroid">
+    </div>
+    <div class="polaroid" style="margin-top: 40px;">
+      <img src="c:\Users\rudih\Downloads\portopolio2\foto2.jpg.jpg" alt="2" class="polaroid">
+    </div>
+    <div class="polaroid">
+       <img src="c:\Users\rudih\Downloads\portopolio2\foto3.jpg.webp" alt="3" class="polaroid">
+    </div>
+    <div class="polaroid">
+       <img src="c:\Users\rudih\Downloads\portopolio2\foto4.jpg.jpg" alt="4" class="polaroid">
+    </div>
+  </div>
+
+  <div style="clear:both; padding-top: 20px;">
+    <span class="about-me-pill">ABOUT ME</span>
+    <h2 class="about-name">Faqih Saftahadi </h2>
+    <p class="about-body">
+      Hello! I'm a <span class="highlight">Hello Everyone</span>  let me introduce myself. My name is Faqih Saftahadi. I'm in 11th grade at vocational school. I was born in Cirebon, West Java. I went to vocational school and majored in computer engineering.
+      <span class="highlight"></span> 
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills">
+  <div class="section-bg-title" style="font-size: 90px;">About Me</div>
+
+  <div style="position:relative; z-index:1;">
+    <h2 class="skills-section-title fade-up">Tentang Saya</h2>
+  
+
+    <div class="skill-chips">
+      <span class="chip chip-blue">⚛️ PISCES</span>
+      <span class="chip chip-rose">🐅 PERSIJA IS MY PRIDE TEAM</span>
+      <span class="chip chip-teal">🌿 CIREBON</span>
+      <span class="chip chip-blue">🌊 28 FEB 2009</span>
+      <span class="chip chip-dark">🙎‍♂️ MAN</span>
+      <span class="chip chip-rose">🥤 I LIKE MATCHA</span>
+      <span class="chip chip-teal">🗄️ GREENFLAG</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="section-bg-title">Sosmed</div>
+  <div style="position:relative; z-index:1;">
+    <h2 class="contact-title fade-up">Media Sosial</h2>
+    <p class="contact-sub">FOLLOW ME</p>
+
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-icon-box">👤</div>
+        <div><strong>Faqih Saftahadi</strong><br><span style="font-size:12px; color: var(--text-muted);">Pelajar Rajin</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon-box">📍</div>
+        <span>Cirebon, Jawa Barat 🇮🇩</span>
+      </div>
+  <div class="contact-row">
+           <!-- BARIS INSTAGRAM -->
+<div class="contact-row">
+    <div class="contact-icon-box">
+        <img src="c:\Users\rudih\Downloads\portopolio2\Instagram.jpg.jpg" alt="Instagram" class="logo-medsos">
+    </div>
+    <a href="https://instagram.com" class="contact-link">@faqihh.13</a>
+</div>
+
+<!-- BARIS TIKTOK -->
+<div class="contact-row">
+    <div class="contact-icon-box">
+        <img src="c:\Users\rudih\Downloads\portopolio2\tiktok.jpg.jpg" alt="TikTok" class="logo-medsos">
+    </div>
+    <a href="https://tiktok.com" class="contact-link">@faqihhhh_13</a>
+</div>
+    </div>
+
+    <button class="hire-btn" onclick="showToast('✨ Pesan terkirim! Aqihh akan segera menghubungi kamu 💌')">
+      ✉️ &nbsp; Kirim Pesan
+    </button>
+  </div>
+</section>
+
+<!-- Elemen Audio Utama -->
+<audio id="myAudio">
+  <source id="audioSource" src="c:\Users\rudih\Downloads\portopolio2\janganpaksarindu.mp3.mpeg" type="audio/mpeg">
+  <source id="audioSource" src="c:\Users\rudih\Downloads\portopolio2\starla.mp3.mpeg" type="audio/mpeg">
+  Browser Anda tidak mendukung elemen audio.
+</audio>
+
+<!-- Wadah Pemutar Musik Playlist -->
+<div class="playlist-container">
+  
+  <!-- Tombol Lagu Sebelumnya (Prev) -->
+  <button class="nav-btn" onclick="prevTrack()">⏮</button>
+
+  <!-- Tombol Utama (Play/Pause) -->
+  <button id="audioBtn" class="music-btn" onclick="toggleAudio()">
+    <img src="Spotify-Logo--Streamline-Plump-Remix.png" alt="Logo" class="btn-logo" id="btnIconImg">
+    <span id="btnText">Play Musik</span>
+  </button>
+
+  <!-- Tombol Lagu Selanjutnya (Next) -->
+  <button class="nav-btn" onclick="nextTrack()">⏭</button>
+
+</div>
+
+<!-- Judul Lagu yang Sedang Diputar (Opsional) -->
+<p id="songTitle" style="text-align: center; font-family: Arial; margin-top: 10px; font-weight: bold; color: #333;">
+  Sekarang Diputar: lagu pertama
+</p>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span> Aqihh</span> &nbsp;·&nbsp; Made with 💙 &amp; ☕</p>
+</footer>
+
+<!-- Floating scroll button -->
+<div class="scroll-up" id="scrollUp" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+  var playlist = [
+    { src: "c:\Users\rudih\Downloads\jangan paksa rindu X yang telah merelakanmu (tiktok version) - (320 Kbps).mp3.mpeg", title: "Lagu Pertama" },
+    { src: "c:\Users\rudih\Downloads\Virgoun - Surat Cinta Untuk Starla _ A Love Letter To Starla (Official Lyric Video) [FocFked1TbQ].mp3.mpeg", title: "Lagu Kedua" },  ];
+
+  var currentTrackIndex = 0;
+  var audio = document.getElementById("myAudio");
+  var source = document.getElementById("audioSource");
+  var btnText = document.getElementById("btnText");
+  var songTitle = document.getElementById("songTitle");
+
+  // Fungsi Play / Pause
+  function toggleAudio() {
+    if (audio.paused) {
+      audio.play();
+      btnText.innerHTML = "Jeda Musik";
+    } else {
+      audio.pause();
+      btnText.innerHTML = "Putar Musik";
+    }
+  }
+
+  // Fungsi untuk memuat dan memutar lagu berdasarkan indeks
+  function loadTrack(index) {
+    currentTrackIndex = index;
+    
+    // Ganti file lagu dan judulnya
+    source.src = playlist[currentTrackIndex].src;
+    songTitle.innerHTML = "Sekarang Diputar: " + playlist[currentTrackIndex].title;
+    
+    audio.load(); // Memuat ulang player dengan lagu baru
+    audio.play(); // Langsung putar lagu baru
+    btnText.innerHTML = "Jeda Musik";
+  }
+
+  // Fungsi tombol Selanjutnya (Next)
+  function nextTrack() {
+    currentTrackIndex++;
+    if (currentTrackIndex >= playlist.length) {
+      currentTrackIndex = 0; // Kembali ke lagu pertama jika sudah di akhir playlist
+    }
+    loadTrack(currentTrackIndex);
+  }
+
+  // Fungsi tombol Sebelumnya (Prev)
+  function prevTrack() {
+    currentTrackIndex--;
+    if (currentTrackIndex < 0) {
+      currentTrackIndex = playlist.length - 0; // Pergi ke lagu terakhir jika menekan prev di lagu pertama
+    }
+    loadTrack(currentTrackIndex);
+  }
+
+  // Otomatis putar lagu berikutnya jika lagu saat ini selesai berputar
+  audio.addEventListener("ended", nextTrack);
+
+
+
+// Scroll to section
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Scroll up button
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('scrollUp');
+  if (window.scrollY > 300) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// Skill bars on scroll
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+skillObserver.observe(document.getElementById('skillBars'));
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Toggle menu (mini)
+function toggleMenu(btn) {
+  const links = ['#home','#about mee','#contact'];
+  const labels = ['Home','About Mee','Kontak'];
+  // Simple scroll nav
+  const existing = document.getElementById('miniMenu');
+  if (existing) { existing.remove(); return; }
+  const menu = document.createElement('div');
+  menu.id = 'miniMenu';
+  menu.style.cssText = `position:fixed;top:76px;right:16px;background:white;border-radius:16px;padding:12px;box-shadow:0 8px 32px rgba(42,110,166,0.18);z-index:9998;min-width:140px;border:1px solid rgba(42,110,166,0.1);`;
+  links.forEach((href,i) => {
+    const a = document.createElement('div');
+    a.textContent = labels[i];
+    a.style.cssText = `padding:10px 16px;font-family:'Lato',sans-serif;font-size:14px;font-weight:700;color:#1B3A52;cursor:pointer;border-radius:10px;transition:all 0.2s;`;
+    a.onmouseenter = () => { a.style.background = '#D6E8F7'; };
+    a.onmouseleave = () => { a.style.background = ''; };
+    a.onclick = () => { document.querySelector(href).scrollIntoView({behavior:'smooth'}); menu.remove(); };
+    menu.appendChild(a);
+  });
+  document.body.appendChild(menu);
+  setTimeout(() => document.addEventListener('click', function remove(e) {
+    if (!menu.contains(e.target) && e.target !== btn) { menu.remove(); document.removeEventListener('click', remove); }
+  }, 100));
+}
+</script>
+</body>
+</html>
